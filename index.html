@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <h1>Student Manager</h1>
+        <p>Sistema de gestión de estudiantes</p>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h2>Registrar estudiante</h2>
+
+            <form id="studentForm">
+                <div class="form-grid">
+                    <div>
+                        <label for="name">Nombre completo</label>
+                        <input type="text" id="name" required>
+                    </div>
+
+                    <div>
+                        <label for="enrollment">Matrícula</label>
+                        <input type="text" id="enrollment" required>
+                    </div>
+
+                    <div>
+                        <label for="email">Correo electrónico</label>
+                        <input type="email" id="email" required>
+                    </div>
+
+                    <div>
+                        <label for="career">Carrera</label>
+                        <input type="text" id="career" required>
+                    </div>
+                </div>
+
+                <button type="submit">Registrar estudiante</button>
+            </form>
+
+            <p id="message" role="status"></p>
+        </section>
+    </main>
+
+    <footer>
+        Wander Lachapel ID: 2024-1811 | Programación III
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
