@@ -45,4 +45,34 @@ form.addEventListener("submit", function (event) {
     message.textContent = "Estudiante registrado correctamente.";
 
     form.reset();
+    renderStudents();
 });
+
+function renderStudents() {
+    const list = document.getElementById("studentList");
+    list.innerHTML = "";
+
+    document.getElementById("totalStudents").textContent =
+        students.length;
+
+    students.forEach(student => {
+        const row = document.createElement("tr");
+
+        const values = [
+            student.name,
+            student.enrollment,
+            student.email,
+            student.career
+        ];
+
+        values.forEach(value => {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
+        });
+
+        list.appendChild(row);
+    });
+}
+
+renderStudents();
