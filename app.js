@@ -97,6 +97,14 @@ function renderStudents() {
         editButton.onclick = () => editStudent(student.id);
 
         actions.appendChild(editButton);
+        const deleteButton = document.createElement("button");
+
+deleteButton.textContent = "Eliminar";
+deleteButton.className = "btn-delete";
+
+deleteButton.onclick = () => deleteStudent(student.id);
+
+actions.appendChild(deleteButton);
         row.appendChild(actions);
 
         list.appendChild(row);
@@ -126,3 +134,26 @@ function editStudent(id) {
 }
 
 renderStudents();
+
+function deleteStudent(id) {
+    const confirmed = confirm(
+        "¿Estás seguro de eliminar este estudiante?"
+    );
+
+    if (!confirmed) return;
+
+    students = students.filter(s => s.id !== id);
+
+    saveStudents();
+
+    if (editingId === id) {
+        editingId = null;
+        form.reset();
+        submitButton.textContent = "Registrar estudiante";
+    }
+
+    renderStudents();
+
+    message.style.color = "#15803d";
+    message.textContent = "Estudiante eliminado correctamente.";
+}
