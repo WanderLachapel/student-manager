@@ -131,3 +131,14 @@ tbody tr:hover {
 #totalStudents {
     color: #2563eb;
 }
+
+.btn-edit {
+    background: #d97706;
+    padding: 8px 14px;
+    margin: 0;
+    font-size: 13px;
+}
+
+.btn-edit:hover {
+    background: #b45309;
+}
