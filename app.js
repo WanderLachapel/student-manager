@@ -72,7 +72,17 @@ function renderStudents() {
     document.getElementById("totalStudents").textContent =
         students.length;
 
-    students.forEach(student => {
+   const query = document.getElementById("searchInput")
+    .value.trim().toLowerCase();
+
+const filteredStudents = students.filter(student =>
+    student.name.toLowerCase().includes(query) ||
+    student.enrollment.toLowerCase().includes(query) ||
+    student.email.toLowerCase().includes(query) ||
+    student.career.toLowerCase().includes(query)
+);
+
+filteredStudents.forEach(student => {
         const row = document.createElement("tr");
 
         const values = [
@@ -157,3 +167,6 @@ function deleteStudent(id) {
     message.style.color = "#15803d";
     message.textContent = "Estudiante eliminado correctamente.";
 }
+
+document.getElementById("searchInput")
+    .addEventListener("input", renderStudents);

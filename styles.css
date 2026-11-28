@@ -157,3 +157,15 @@ tbody tr:hover {
 td:last-child {
     white-space: nowrap;
 }
+
+.search-container {
+    margin: 20px 0;
+}
+
+#searchInput {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    padding: 14px;
+    border-radius: 8px;
+    width: 100%;
+}
