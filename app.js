@@ -3,8 +3,11 @@ let students = JSON.parse(
     localStorage.getItem("students") || "[]"
 );
 
+let editingId = null;
+
 const form = document.getElementById("studentForm");
 const message = document.getElementById("message");
+const submitButton = document.getElementById("submitButton");
 
 function saveStudents() {
     localStorage.setItem("students", JSON.stringify(students));
@@ -14,7 +17,7 @@ form.addEventListener("submit", function (event) {
     event.preventDefault();
 
     const student = {
-        id: Date.now(),
+        id: editingId ?? Date.now(),
         name: document.getElementById("name").value.trim(),
         enrollment: document.getElementById("enrollment").value.trim(),
         email: document.getElementById("email").value.trim(),
@@ -29,7 +32,8 @@ form.addEventListener("submit", function (event) {
     }
 
     const exists = students.some(
-        s => s.enrollment === student.enrollment
+        s => s.enrollment === student.enrollment &&
+             s.id !== editingId
     );
 
     if (exists) {
@@ -38,11 +42,24 @@ form.addEventListener("submit", function (event) {
         return;
     }
 
-    students.push(student);
+    if (editingId !== null) {
+        const index = students.findIndex(
+            s => s.id === editingId
+        );
+
+        students[index] = student;
+        message.textContent = "Estudiante actualizado correctamente.";
+    } else {
+        students.push(student);
+        message.textContent = "Estudiante registrado correctamente.";
+    }
+
     saveStudents();
 
     message.style.color = "#15803d";
-    message.textContent = "Estudiante registrado correctamente.";
+
+    editingId = null;
+    submitButton.textContent = "Registrar estudiante";
 
     form.reset();
     renderStudents();
@@ -71,7 +88,40 @@ function renderStudents() {
             row.appendChild(cell);
         });
 
+        const actions = document.createElement("td");
+
+        const editButton = document.createElement("button");
+        editButton.textContent = "Editar";
+        editButton.className = "btn-edit";
+
+        editButton.onclick = () => editStudent(student.id);
+
+        actions.appendChild(editButton);
+        row.appendChild(actions);
+
         list.appendChild(row);
+    });
+}
+
+function editStudent(id) {
+    const student = students.find(s => s.id === id);
+
+    if (!student) return;
+
+    editingId = id;
+
+    document.getElementById("name").value = student.name;
+    document.getElementById("enrollment").value = student.enrollment;
+    document.getElementById("email").value = student.email;
+    document.getElementById("career").value = student.career;
+
+    submitButton.textContent = "Guardar cambios";
+
+    message.textContent = "";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
     });
 }
 
