@@ -142,3 +142,18 @@ tbody tr:hover {
 .btn-edit:hover {
     background: #b45309;
 }
+
+.btn-delete {
+    background: #dc2626;
+    padding: 8px 14px;
+    margin: 0 0 0 8px;
+    font-size: 13px;
+}
+
+.btn-delete:hover {
+    background: #b91c1c;
+}
+
+td:last-child {
+    white-space: nowrap;
+}
