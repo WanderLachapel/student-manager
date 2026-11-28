@@ -102,3 +102,32 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+    background: #172554;
+    color: white;
+}
+
+tbody tr:hover {
+    background: #f8fafc;
+}
+
+#totalStudents {
+    color: #2563eb;
+}
